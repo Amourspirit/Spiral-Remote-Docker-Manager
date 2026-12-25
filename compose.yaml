@@ -33,9 +33,12 @@ services:
       cfroute.zone_id: ${CF_ZONE_ID:?Set CF_ZONE_ID in .env}
       cfroute.tunnel_cname: ${CF_TUNNEL_CNAME:?Set CF_TUNNEL_CNAME in .env}
       tsdproxy.enable: "true"
-      tsdproxy.name: "arcane"
+      tsdproxy.name: "${TDS_PROXY_NAME:-arcane}"
       tsdproxy.tags: "arcane,docker"
       tsdproxy.ephemeral: "false"
+      tsdproxy.port.1: "80/http:3552/http"
+      tsdproxy.proxyprovider: "${TDS_PROXY_PROVIDER:-default}"
+
     networks:
       - arcane-net
 

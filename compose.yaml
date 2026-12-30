@@ -13,7 +13,7 @@ services:
       ARCANE_ENCRYPTION_KEY: "${ARCANE_ENCRYPTION_KEY:?Set ARCANE_ENCRYPTION_KEY in .env}"
       TZ: "${SERVER_TZ:-None}"
       ARCANE_ANALYTICS_ENABLED: "false"
-      ARCANE_APP_URL: "${ARCANE_APP_URL:?set ARCANE_APP_URL in .env}" 
+      ARCANE_APP_URL: "${ARCANE_APP_URL:?set ARCANE_APP_URL in .env}"
       ARCANE_OIDC_ENABLED: "${ARCANE_OIDC_ENABLED:?set ARCANE_OIDC_ENABLED in .env}"
       ARCANE_OIDC_CLIENT_ID: "${ARCANE_OIDC_CLIENT_ID:?set ARCANE_OIDC_CLIENT_ID in .env}"
       ARCANE_OIDC_CLIENT_SECRET: "${ARCANE_OIDC_CLIENT_SECRET:?set ARCANE_OIDC_CLIENT_SECRET in .env}"
@@ -38,7 +38,7 @@ services:
       cfroute.zone_id: ${CF_ZONE_ID:?Set CF_ZONE_ID in .env}
       cfroute.tunnel_cname: ${CF_TUNNEL_CNAME:?Set CF_TUNNEL_CNAME in .env}
       tsdproxy.enable: "true"
-      tsdproxy.name: "${TDS_PROXY_NAME:-arcane}"
+      tsdproxy.name: "${TSD_PROXY_NAME:-arcane}"
       tsdproxy.tags: "arcane,docker"
       tsdproxy.ephemeral: "false"
       tsdproxy.port.1: "80/http:3552/http"

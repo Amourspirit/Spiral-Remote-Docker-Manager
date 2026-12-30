@@ -5,16 +5,21 @@ services:
     image: ghcr.io/getarcaneapp/manager:latest
     restart: always
     container_name: arcane-manager
-    profiles: [arcane]
     ports:
       - "${ARCANE_EXTERNAL_PORT:?Set ARCANE_EXTERNAL_PORT in .env}:3552"
     environment:
-      ARCANE_APP_URL: "${ARCANE_APP_URL_PUBLIC:?set ARCANE_APP_URL_PUBLIC in .env}"
       PUID: "${ARCANE_PUID:?Set ARCANE_PUID in .env}"
       PGID: "${ARCANE_PGID:?Set ARCANE_PGID in .env}"
       ARCANE_ENCRYPTION_KEY: "${ARCANE_ENCRYPTION_KEY:?Set ARCANE_ENCRYPTION_KEY in .env}"
       TZ: "${SERVER_TZ:-None}"
       ARCANE_ANALYTICS_ENABLED: "false"
+      ARCANE_APP_URL: "${ARCANE_APP_URL:?set ARCANE_APP_URL in .env}" 
+      ARCANE_OIDC_ENABLED: "${ARCANE_OIDC_ENABLED:?set ARCANE_OIDC_ENABLED in .env}"
+      ARCANE_OIDC_CLIENT_ID: "${ARCANE_OIDC_CLIENT_ID:?set ARCANE_OIDC_CLIENT_ID in .env}"
+      ARCANE_OIDC_CLIENT_SECRET: "${ARCANE_OIDC_CLIENT_SECRET:?set ARCANE_OIDC_CLIENT_SECRET in .env}"
+      ARCANE_OIDC_ISSUER_URL: "${ARCANE_OIDC_ISSUER_URL:?set ARCANE_OIDC_ISSUER_URL in .env}"
+      ARCANE_OIDC_PROVIDER_NAME: "${ARCANE_OIDC_PROVIDER_NAME:?set ARCANE_OIDC_PROVIDER_NAME in .env}"
+
     volumes:
       - ${DOCKER_SOCKS_PATH:?Set DOCKER_SOCKS_PATH in .env}:/var/run/docker.sock:ro
       - ${ARCANE_STORAGE_PATH:?Set ARCANE_STORAGE_PATH in .env}/data:/app/data

@@ -10,8 +10,8 @@ services:
     environment:
       PUID: "${ARCANE_PUID:?Set ARCANE_PUID in .env}"
       PGID: "${ARCANE_PGID:?Set ARCANE_PGID in .env}"
-      ARCANE_ENCRYPTION_KEY: "${ARCANE_ENCRYPTION_KEY:?Set ARCANE_ENCRYPTION_KEY in .env}"
       TZ: "${SERVER_TZ:-None}"
+      ARCANE_ENCRYPTION_KEY: "${ARCANE_ENCRYPTION_KEY:?Set ARCANE_ENCRYPTION_KEY in .env}"
       ARCANE_ANALYTICS_ENABLED: "false"
       ARCANE_APP_URL: "${ARCANE_APP_URL:?set ARCANE_APP_URL in .env}"
       ARCANE_OIDC_ENABLED: "${ARCANE_OIDC_ENABLED:?set ARCANE_OIDC_ENABLED in .env}"
@@ -42,7 +42,7 @@ services:
       tsdproxy.tags: "arcane,docker"
       tsdproxy.ephemeral: "false"
       tsdproxy.port.1: "80/http:3552/http"
-      tsdproxy.proxyprovider: "${TDS_PROXY_PROVIDER:-default}"
+      tsdproxy.proxyprovider: "${TSD_PROXY_PROVIDER:-default}"
 
     networks:
       - arcane-net
